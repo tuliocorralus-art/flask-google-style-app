@@ -8,12 +8,14 @@ USER_DATA = {
     "admin@example.com": "password123"
 }
 
+# Ruta principal: muestra la página de inicio si el usuario está autenticado, de lo contrario redirige al login.
 @app.route('/')
 def index():
     if 'user' in session:
         return render_template('index.html', user=session['user'])
     return redirect(url_for('login'))
 
+# Ruta de login: maneja la autenticación de usuarios (GET para mostrar el formulario, POST para validar).
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
@@ -28,6 +30,7 @@ def login():
             
     return render_template('login.html')
 
+# Ruta de logout: elimina al usuario de la sesión y redirige a la página de login.
 @app.route('/logout')
 def logout():
     session.pop('user', None)
