@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Google Style App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="login-container dashboard">
+        <div class="logo">
+            <span class="g">G</span><span class="o1">o</span><span class="o2">o</span><span class="g2">g</span><span class="l">l</span><span class="e">e</span>
+        </div>
+        <h1>Welcome, {{ user }}</h1>
+        <p class="subtitle">You have successfully signed in.</p>
+        
+        <div class="dashboard-content">
+            <p>This is a demonstration of a Flask app with Google-style aesthetics.</p>
+        </div>
+
+        <div class="actions" style="justify-content: center;">
+            <a href="/logout" class="link">Sign out</a>
+        </div>
+    </div>
+</body>
+</html>
